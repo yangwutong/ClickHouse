@@ -102,7 +102,7 @@ protected:
         {
             findMongoDBSecretArguments();
         }
-        else if ((function->name() == "s3") || (function->name() == "cosn") || (function->name() == "oss") ||
+        else if ((function->name() == "s3") || (function->name() == "cosn") || (function->name() == "oss") || (function->name() == "tos") ||
                  (function->name() == "deltaLake") || (function->name() == "hudi") || (function->name() == "iceberg") ||
                  (function->name() == "gcs") || (function->name() == "icebergS3") || (function->name() == "paimon") ||
                  (function->name() == "paimonS3"))
@@ -534,7 +534,8 @@ protected:
         {
             findMongoDBSecretArguments();
         }
-        else if ((engine_name == "S3") || (engine_name == "COSN") || (engine_name == "OSS")
+        else if ((engine_name == "S3") || (engine_name == "COSN") 
+                 || (engine_name == "OSS") || (engine_name == "TOS")
                  || (engine_name == "DeltaLake") || (engine_name == "Hudi")
                  || (engine_name == "Iceberg") || (engine_name == "IcebergS3")
                  || (engine_name == "S3Queue"))

@@ -362,6 +362,17 @@ void registerTableFunctionObjectStorage(TableFunctionFactory & factory)
         },
         .allow_readonly = false
     });
+
+    factory.registerFunction<TableFunctionObjectStorage<TOSDefinition, StorageS3Configuration>>(
+    {
+        .documentation =
+        {
+            .description=R"(The table function can be used to read the data stored on TOS.)",
+            .examples{{TOSDefinition::name, "SELECT * FROM tos(url, access_key_id, secret_access_key)", ""}},
+            .category = FunctionDocumentation::Category::TableFunction
+        },
+        .allow_readonly = false
+    });
 #endif
 
 #if USE_AZURE_BLOB_STORAGE
@@ -410,6 +421,7 @@ template class TableFunctionObjectStorage<S3ClusterDefinition, StorageS3Configur
 template class TableFunctionObjectStorage<GCSDefinition, StorageS3Configuration>;
 template class TableFunctionObjectStorage<COSNDefinition, StorageS3Configuration>;
 template class TableFunctionObjectStorage<OSSDefinition, StorageS3Configuration>;
+template class TableFunctionObjectStorage<TOSDefinition, StorageS3Configuration>;
 #endif
 
 #if USE_HDFS

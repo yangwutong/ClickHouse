@@ -42,6 +42,13 @@ struct OSSDefinition
     static constexpr auto object_storage_type = "oss";
 };
 
+struct TOSDefinition
+{
+    static constexpr auto name = "tos";
+    static constexpr auto storage_engine_name = "TOS";
+    static constexpr auto object_storage_type = "tos";
+};
+
 struct HDFSDefinition
 {
     static constexpr auto name = "hdfs";

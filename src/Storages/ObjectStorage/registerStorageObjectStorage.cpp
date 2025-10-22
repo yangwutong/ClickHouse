@@ -145,6 +145,11 @@ void registerStorageOSS(StorageFactory & factory)
     registerStorageS3Impl(OSSDefinition::storage_engine_name, factory);
 }
 
+void registerStorageTOS(StorageFactory & factory)
+{
+    registerStorageS3Impl(TOSDefinition::storage_engine_name, factory);
+}
+
 void registerStorageGCS(StorageFactory & factory)
 {
     registerStorageS3Impl(GCSDefinition::storage_engine_name, factory);
@@ -176,6 +181,7 @@ void registerStorageObjectStorage(StorageFactory & factory)
     registerStorageS3(factory);
     registerStorageCOS(factory);
     registerStorageOSS(factory);
+    registerStorageTOS(factory);
     registerStorageGCS(factory);
 #endif
 #if USE_AZURE_BLOB_STORAGE
